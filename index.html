@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>d'tech - Security Solutions</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom selection color */
+        ::selection {
+            background-color: #e5e7eb; /* gray-200 */
+            color: #111827; /* gray-900 */
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* 3D Gallery Effects */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .gallery-item {
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+            will-change: transform;
+        }
+        .gallery-item:hover {
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2); /* Bayangan lebih halus */
+            z-index: 10;
+        }
+        .gallery-item img {
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+            transform: translateZ(0) scale(1.02); /* Skala awal lebih minimalis */
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-white font-sans text-gray-900">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-6">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div id="logo-text" class="text-2xl font-bold tracking-tighter text-white transition-colors">
+                d'tech<span class="text-blue-500">.</span>
+            </div>
+            
+            <!-- Desktop Nav -->
+            <div id="nav-links" class="hidden md:flex space-x-8 font-medium text-sm text-gray-300 transition-colors">
+                <a href="#kamera" class="hover:text-blue-500 transition-colors">Kamera</a>
+                <a href="#smartlock" class="hover:text-blue-500 transition-colors">Smart Lock</a>
+                <a href="#paket" class="hover:text-blue-500 transition-colors">Paket</a>
+                <a href="#instalasi" class="hover:text-blue-500 transition-colors">Instalasi</a>
+            </div>
+
+            <div class="hidden md:block">
+                <button id="nav-btn" class="px-5 py-2 rounded-full text-sm font-medium transition-all bg-white text-black hover:bg-gray-200">
+                    Konsultasi
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-white transition-colors">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="hidden fixed inset-0 bg-white z-40 pt-24 px-6 flex-col space-y-6 text-2xl font-semibold">
+        <a href="#kamera" class="mobile-link">Kamera</a>
+        <a href="#smartlock" class="mobile-link">Smart Lock</a>
+        <a href="#paket" class="mobile-link">Paket</a>
+        <a href="#instalasi" class="mobile-link">Instalasi</a>
+        <button class="mt-8 bg-black text-white py-4 rounded-full text-lg w-full">
+            Konsultasi Gratis
+        </button>
+    </div>
+
+    <!-- 1. Hero Section -->
+    <section class="relative h-screen w-full overflow-hidden bg-black">
+        <!-- Slide 1 -->
+        <div class="slide absolute inset-0 transition-opacity duration-1000 opacity-100 z-10" data-theme="dark">
+            <div class="absolute inset-0 bg-black/40 z-10"></div>
+            <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80" alt="CCTV" class="absolute inset-0 w-full h-full object-cover"/>
+            <div class="absolute inset-0 z-20 flex flex-col justify-center items-center text-center px-4">
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6 max-w-4xl leading-tight text-white">Keamanan tingkat lanjut. Tanpa kompromi.</h1>
+                <p class="text-lg md:text-2xl mb-10 max-w-2xl font-light text-gray-200">Mata yang tak pernah tidur. Mengawasi setiap sudut dengan detail sempurna, siang dan malam.</p>
+                <button class="px-8 py-4 rounded-full text-lg font-medium transition-transform hover:scale-105 bg-white text-black">Jelajahi Kamera</button>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide absolute inset-0 transition-opacity duration-1000 opacity-0 z-0" data-theme="dark">
+            <div class="absolute inset-0 bg-black/40 z-10"></div>
+            <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&q=80" alt="Smart Lock" class="absolute inset-0 w-full h-full object-cover"/>
+            <div class="absolute inset-0 z-20 flex flex-col justify-center items-center text-center px-4">
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6 max-w-4xl leading-tight text-white">Kunci masa depan. Ada di jari Anda.</h1>
+                <p class="text-lg md:text-2xl mb-10 max-w-2xl font-light text-gray-200">Sentuh. Buka. Aman. Tinggalkan kunci lama Anda dan beralih ke perlindungan maksimal dalam desain yang minimalis.</p>
+                <button class="px-8 py-4 rounded-full text-lg font-medium transition-transform hover:scale-105 bg-white text-black">Temukan Smart Lock</button>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide absolute inset-0 transition-opacity duration-1000 opacity-0 z-0" data-theme="light">
+            <div class="absolute inset-0 bg-black/40 z-10"></div>
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80" alt="Instalasi" class="absolute inset-0 w-full h-full object-cover"/>
+            <div class="absolute inset-0 z-20 flex flex-col justify-center items-center text-center px-4">
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6 max-w-4xl leading-tight text-black">Instalasi presisi. Estetika terjaga.</h1>
+                <p class="text-lg md:text-2xl mb-10 max-w-2xl font-light text-gray-800">Kabel tersembunyi, penempatan sempurna. Karena sistem keamanan yang kuat tidak seharusnya merusak keindahan ruangan Anda.</p>
+                <button class="px-8 py-4 rounded-full text-lg font-medium transition-transform hover:scale-105 bg-black text-white">Kenali Layanan Kami</button>
+            </div>
+        </div>
+        
+        <!-- Slider Controls -->
+        <div class="absolute bottom-10 left-0 right-0 z-30 flex justify-center space-x-3">
+            <button class="dot w-8 h-2 rounded-full transition-all bg-white" aria-label="Go to slide 1"></button>
+            <button class="dot w-2 h-2 rounded-full transition-all bg-white/50" aria-label="Go to slide 2"></button>
+            <button class="dot w-2 h-2 rounded-full transition-all bg-white/50" aria-label="Go to slide 3"></button>
+        </div>
+    </section>
+
+    <!-- 2. Layanan Kami -->
+    <section class="py-32 px-6 max-w-7xl mx-auto" id="kamera">
+        <div class="grid md:grid-cols-2 gap-12 md:gap-24">
+            <!-- Blok Kiri -->
+            <div class="group cursor-pointer">
+                <div class="text-sm font-semibold tracking-widest text-gray-500 uppercase mb-4 flex items-center">
+                    <i data-lucide="camera" class="w-5 h-5 mr-2"></i> Pemantauan Visual
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6 group-hover:text-blue-600 transition-colors">
+                    Kecerdasan di setiap piksel.
+                </h2>
+                <p class="text-xl text-gray-500 font-light leading-relaxed mb-8">
+                    Kami tidak sekadar memasang kamera. Kami membangun ekosistem pengawasan cerdas untuk memberikan Anda ketenangan pikiran tanpa henti, kapan pun, di mana pun.
+                </p>
+                <a href="#" class="inline-flex items-center text-blue-600 font-medium hover:underline group-hover:translate-x-2 transition-transform">
+                    Pelajari lebih lanjut <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                </a>
+            </div>
+
+            <!-- Blok Kanan -->
+            <div class="group cursor-pointer" id="smartlock">
+                <div class="text-sm font-semibold tracking-widest text-gray-500 uppercase mb-4 flex items-center">
+                    <i data-lucide="fingerprint" class="w-5 h-5 mr-2"></i> Kontrol Akses
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6 group-hover:text-blue-600 transition-colors">
+                    Akses tanpa batas.<br/>Keamanan tanpa celah.
+                </h2>
+                <p class="text-xl text-gray-500 font-light leading-relaxed mb-8">
+                    Lindungi ruang privat Anda dengan teknologi biometrik tingkat tinggi. Akses instan untuk Anda, penghalang kokoh untuk yang lain.
+                </p>
+                <a href="#" class="inline-flex items-center text-blue-600 font-medium hover:underline group-hover:translate-x-2 transition-transform">
+                    Pelajari lebih lanjut <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Paket Penjualan -->
+    <section class="py-32 bg-gray-50 px-6" id="paket">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-bold tracking-tight mb-6">Pilih ekosistem keamanan Anda.</h2>
+                <p class="text-xl text-gray-500 max-w-2xl mx-auto font-light">
+                    Ditenagai oleh teknologi terdepan dari Hikvision, Tiandy, dan HiLook.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Paket 1 -->
+                <div class="bg-white p-10 rounded-3xl shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+                    <h3 class="text-2xl font-semibold mb-2">Esensial</h3>
+                    <p class="text-gray-500 text-sm mb-6">4 Channel System</p>
+                    <p class="text-gray-600 mb-8 flex-grow">
+                        Sempurna untuk ruang privat. Perlindungan dasar yang solid untuk rumah minimalis atau toko kecil.
+                    </p>
+                    <ul class="space-y-4 mb-10 text-gray-700">
+                        <li class="flex items-center"><i data-lucide="check-circle-2" class="w-5 h-5 text-black mr-3"></i> 4 Kamera HD</li>
+                        <li class="flex items-center"><i data-lucide="check-circle-2" class="w-5 h-5 text-black mr-3"></i> Perekaman 24/7</li>
+                        <li class="flex items-center"><i data-lucide="check-circle-2" class="w-5 h-5 text-black mr-3"></i> Pantau via Smartphone</li>
+                    </ul>
+                    <button class="w-full py-4 rounded-full bg-gray-100 text-black font-medium hover:bg-gray-200 transition-colors">
+                        Beli Paket Esensial
+                    </button>
+                </div>
+
+                <!-- Paket 2 -->
+                <div class="bg-black text-white p-10 rounded-3xl shadow-2xl relative transform md:-translate-y-4 flex flex-col">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-blue-600 text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider">
+                        Paling Diminati
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Pro</h3>
+                    <p class="text-gray-400 text-sm mb-6">8 Channel System</p>
+                    <p class="text-gray-300 mb-8 flex-grow">
+                        Cakupan lebih luas. Kontrol lebih besar. Sistem terintegrasi untuk kantor menengah, perumahan, atau sekolah.
+                    </p>
+                    <ul class="space-y-4 mb-10 text-gray-200">
+                        <li class="flex items-center"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500 mr-3"></i> 8 Kamera Resolusi Tinggi</li>
+                        <li class="flex items-center"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500 mr-3"></i> Analitik Cerdas (AI)</li>
+                        <li class="flex items-center"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500 mr-3"></i> Penyimpanan Ekstra</li>
+                    </ul>
+                    <button class="w-full py-4 rounded-full bg-white text-black font-medium hover:bg-gray-200 transition-colors">
+                        Beli Paket Pro
+                    </button>
+                </div>
+
+                <!-- Paket 3 -->
+                <div class="bg-white p-10 rounded-3xl shadow-sm hover:shadow-xl transition-shadow border border-gray-100 flex flex-col">
+                    <h3 class="text-2xl font-semibold mb-2">Enterprise</h3>
+                    <p class="text-gray-500 text-sm mb-6">16 Channel System</p>
+                    <p class="text-gray-600 mb-8 flex-grow">
+                        Keamanan skala penuh. Solusi tanpa kompromi untuk kebutuhan kompleks seperti pabrik dan gudang besar.
+                    </p>
+                    <ul class="space-y-4 mb-10 text-gray-700">
+                        <li class="flex items-center"><i data-lucide="check-circle-2" class="w-5 h-5 text-black mr-3"></i> 16 Kamera Ultra HD</li>
+                        <li class="flex items-center"><i data-lucide="check-circle-2" class="w-5 h-5 text-black mr-3"></i> Pemantauan Multi-Zona</li>
+                        <li class="flex items-center"><i data-lucide="check-circle-2" class="w-5 h-5 text-black mr-3"></i> Tahan Cuaca Ekstrem</li>
+                    </ul>
+                    <button class="w-full py-4 rounded-full bg-gray-100 text-black font-medium hover:bg-gray-200 transition-colors">
+                        Beli Paket Enterprise
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Klien Kami -->
+    <section class="py-24 border-y border-gray-100 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="text-3xl font-bold tracking-tight mb-4">Dipercaya oleh yang terbaik.</h3>
+            <p class="text-gray-500 mb-12">Dari skala residensial hingga komersial, mereka memilih d'tech untuk sebuah alasan: ketenangan pikiran.</p>
+            
+            <div class="flex flex-wrap justify-center items-center gap-12 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="text-2xl font-black font-serif">Toko Mas Sinar Jaya</div>
+                <div class="text-xl font-bold uppercase tracking-widest border-2 border-current p-2">Aeroland</div>
+                <div class="text-2xl font-bold italic">Mentari School</div>
+                <div class="text-2xl font-medium tracking-tight">Klinik <span class="font-light">Sehat</span></div>
+                <div class="text-2xl font-bold">PT. <span class="text-transparent bg-clip-text bg-gradient-to-r from-gray-400 to-gray-600">Bumi</span> Karya</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Galeri Instalasi -->
+    <section class="py-32 px-6" id="instalasi">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold tracking-tight mb-6">Seni dalam keamanan.</h2>
+                <p class="text-xl text-gray-500 max-w-3xl mx-auto font-light">
+                    Kami memandang instalasi sebagai sebuah karya seni. Tanpa kabel yang berantakan. Tanpa merusak dinding. Hanya perlindungan yang menyatu sempurna dengan gaya interior Anda.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 auto-rows-[250px] perspective-1000">
+                <div class="gallery-item col-span-2 row-span-2 rounded-3xl overflow-hidden relative shadow-lg cursor-pointer bg-black">
+                    <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&q=80" alt="Instalasi Smart Lock" class="w-full h-full object-cover opacity-90" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                </div>
+                <div class="gallery-item rounded-3xl overflow-hidden relative shadow-lg cursor-pointer bg-black">
+                    <img src="https://images.unsplash.com/photo-1621252179027-94459d278660?auto=format&fit=crop&q=80" alt="Instalasi CCTV Sudut" class="w-full h-full object-cover opacity-90" />
+                </div>
+                <div class="gallery-item rounded-3xl overflow-hidden relative shadow-lg cursor-pointer bg-black">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80" alt="Penarikan Kabel Rapi" class="w-full h-full object-cover opacity-90" />
+                </div>
+                <div class="gallery-item col-span-2 rounded-3xl overflow-hidden relative shadow-lg cursor-pointer bg-black">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80" alt="Ruang Kontrol" class="w-full h-full object-cover opacity-90" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Call to Action -->
+    <section class="py-32 bg-black text-white px-6 text-center">
+        <div class="max-w-4xl mx-auto">
+            <i data-lucide="shield-check" class="w-20 h-20 mx-auto mb-8 text-blue-500 opacity-80"></i>
+            <h2 class="text-5xl md:text-7xl font-bold tracking-tight mb-8">
+                Waktunya mengamankan apa yang berharga.
+            </h2>
+            <p class="text-xl md:text-2xl text-gray-400 font-light mb-12 max-w-2xl mx-auto">
+                Konsultasikan kebutuhan Anda. Tim ahli kami siap merancang sistem keamanan terbaik yang disesuaikan khusus untuk Anda.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <button class="w-full sm:w-auto px-10 py-5 bg-white text-black rounded-full text-lg font-semibold hover:bg-gray-200 transition-colors">
+                    Mulai Konsultasi Gratis
+                </button>
+                <button class="w-full sm:w-auto px-10 py-5 bg-transparent border-2 border-white text-white rounded-full text-lg font-semibold hover:bg-white/10 transition-colors">
+                    Hubungi via WhatsApp
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-500 py-12 text-center border-t border-gray-800">
+        <p>© 2026 d'tech Security Solutions. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Navbar Scroll & Theme Logic
+        const navbar = document.getElementById('navbar');
+        const logoText = document.getElementById('logo-text');
+        const navLinks = document.getElementById('nav-links');
+        const navBtn = document.getElementById('nav-btn');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        
+        let isScrolled = false;
+        let currentTheme = 'dark'; // Default starting theme
+
+        function updateNavbarUI() {
+            if (isScrolled) {
+                // Scrolled state (Solid White)
+                navbar.className = 'fixed w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md shadow-sm py-4';
+                logoText.className = 'text-2xl font-bold tracking-tighter text-black transition-colors';
+                navLinks.className = 'hidden md:flex space-x-8 font-medium text-sm text-gray-600 transition-colors';
+                navBtn.className = 'px-5 py-2 rounded-full text-sm font-medium transition-all bg-black text-white hover:bg-gray-800';
+                mobileMenuBtn.className = 'md:hidden text-black transition-colors';
+            } else {
+                // Transparent state
+                navbar.className = 'fixed w-full z-50 transition-all duration-300 bg-transparent py-6';
+                
+                if (currentTheme === 'light') {
+                    logoText.className = 'text-2xl font-bold tracking-tighter text-black transition-colors';
+                    navLinks.className = 'hidden md:flex space-x-8 font-medium text-sm text-gray-600 transition-colors';
+                    navBtn.className = 'px-5 py-2 rounded-full text-sm font-medium transition-all bg-black text-white hover:bg-gray-800';
+                    mobileMenuBtn.className = 'md:hidden text-black transition-colors';
+                } else {
+                    logoText.className = 'text-2xl font-bold tracking-tighter text-white transition-colors';
+                    navLinks.className = 'hidden md:flex space-x-8 font-medium text-sm text-gray-300 transition-colors';
+                    navBtn.className = 'px-5 py-2 rounded-full text-sm font-medium transition-all bg-white text-black hover:bg-gray-200';
+                    mobileMenuBtn.className = 'md:hidden text-white transition-colors';
+                }
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            isScrolled = window.scrollY > 50;
+            updateNavbarUI();
+        });
+
+        // 2. Hero Slider Logic
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function goToSlide(index) {
+            // Hide current slide
+            slides[currentSlideIndex].className = 'slide absolute inset-0 transition-opacity duration-1000 opacity-0 z-0';
+            dots[currentSlideIndex].className = 'dot w-2 h-2 rounded-full transition-all bg-white/50';
+
+            // Update index
+            currentSlideIndex = index;
+            currentTheme = slides[currentSlideIndex].getAttribute('data-theme');
+
+            // Show new slide
+            slides[currentSlideIndex].className = 'slide absolute inset-0 transition-opacity duration-1000 opacity-100 z-10';
+            dots[currentSlideIndex].className = 'dot w-8 h-2 rounded-full transition-all bg-white';
+            
+            // Update navbar based on new slide's theme
+            updateNavbarUI();
+        }
+
+        // Add click events to dots
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => goToSlide(index));
+        });
+
+        // Auto-advance slider
+        setInterval(() => {
+            goToSlide((currentSlideIndex + 1) % slides.length);
+        }, 6000);
+
+        // 3. Mobile Menu Logic
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let menuOpen = false;
+
+        function toggleMenu() {
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                mobileMenu.className = 'fixed inset-0 bg-white z-40 pt-24 px-6 flex flex-col space-y-6 text-2xl font-semibold';
+                mobileMenuBtn.innerHTML = '<i data-lucide="x"></i>';
+            } else {
+                mobileMenu.className = 'hidden fixed inset-0 bg-white z-40 pt-24 px-6 flex-col space-y-6 text-2xl font-semibold';
+                mobileMenuBtn.innerHTML = '<i data-lucide="menu"></i>';
+            }
+            lucide.createIcons(); // Re-initialize icons inside the button
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if(menuOpen) toggleMenu();
+            });
+        });
+
+        // 4. 3D Gallery Interactive Effect
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        
+        galleryItems.forEach(item => {
+            const img = item.querySelector('img');
+            
+            item.addEventListener('mousemove', (e) => {
+                const rect = item.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                // Hitung rotasi maksimal sangat halus (hanya 3 derajat)
+                const rotateX = ((y - centerY) / centerY) * -3; 
+                const rotateY = ((x - centerX) / centerX) * 3;
+                
+                item.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                
+                // Efek Parallax pada gambar (lebih subtle)
+                if (img) {
+                    img.style.transform = `translateZ(15px) scale(1.03) translateX(${rotateY * -0.5}px) translateY(${rotateX * 0.5}px)`;
+                }
+            });
+            
+            item.addEventListener('mouseleave', () => {
+                // Kembalikan ke posisi semula dengan transisi elastis/halus
+                item.style.transition = `transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.5s ease-out`;
+                item.style.transform = `rotateX(0) rotateY(0)`;
+                item.style.zIndex = `1`;
+                
+                if (img) {
+                    img.style.transition = `transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)`;
+                    img.style.transform = `translateZ(0) scale(1.02) translateX(0) translateY(0)`;
+                }
+            });
+            
+            item.addEventListener('mouseenter', () => {
+                // Hapus delay transisi agar responsif langsung saat mouse bergerak
+                item.style.transition = `transform 0.1s ease-out, box-shadow 0.1s ease-out`;
+                item.style.zIndex = `10`;
+                if (img) {
+                    img.style.transition = `transform 0.1s ease-out`;
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
